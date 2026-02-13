@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>For Kriti ❤️</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -11,157 +12,107 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(135deg,#ff5fa2,#ff9ad5);
-      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9ecf, #ff6fa5);
+      font-family: "Segoe UI", sans-serif;
       overflow: hidden;
     }
 
-    /* Floating hearts background */
-    .bg-heart {
-      position: absolute;
-      font-size: 18px;
-      animation: float 6s linear infinite;
-      opacity: 0.5;
-    }
-
-    @keyframes float {
-      from { transform: translateY(100vh); }
-      to { transform: translateY(-10vh); }
-    }
-
     .card {
-      backdrop-filter: blur(10px);
-      background: rgba(255,255,255,0.15);
-      padding: 35px;
-      border-radius: 25px;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(12px);
+      padding: 40px 30px;
+      border-radius: 22px;
       text-align: center;
-      color: white;
-      width: 330px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-      animation: fadeIn 1s ease;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      max-width: 320px;
+      width: 90%;
       z-index: 2;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.8); }
-      to { opacity: 1; transform: scale(1); }
+    h1 {
+      color: white;
+      font-size: 24px;
+      margin-bottom: 30px;
     }
 
-    img {
-      width: 120px;
-      border-radius: 15px;
-      margin-bottom: 15px;
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
     }
 
     button {
-      padding: 12px 22px;
-      margin: 10px;
       border: none;
-      border-radius: 25px;
+      padding: 12px 26px;
       font-size: 16px;
+      border-radius: 30px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: 0.3s;
     }
 
     .yes {
       background: white;
-      color: #ff4e8a;
+      color: #ff4d88;
       font-weight: bold;
-      box-shadow: 0 0 10px white;
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
     }
 
     .no {
-      background: #ff2f2f;
+      background: #ff2e63;
       color: white;
       position: relative;
     }
 
-    .confetti {
-      position: absolute;
-      font-size: 20px;
-      animation: confettiFall 3s linear forwards;
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 18px;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
     }
 
-    @keyframes confettiFall {
-      from { transform: translateY(-10vh); }
-      to { transform: translateY(100vh); }
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
     }
-
   </style>
 </head>
 
 <body>
 
-<div class="card">
-  <img id="animeImg" src="https://i.imgur.com/9ZQZ9Zy.png">
-  <h2>Will you be my Valentine, Kriti? ❤️</h2>
-
-  <button class="yes" id="yesBtn" onclick="sayYes()">❤️ Yes</button>
-  <button class="no" id="noBtn" onclick="moveNo()">No</button>
-</div>
+  <div class="card">
+    <h1>Will you be my Valentine,<br>Kriti? ❤️</h1>
+    <div class="buttons">
+      <button class="yes" onclick="yesClicked()">❤️ Yes</button>
+      <button class="no" onmouseover="moveNo()">No</button>
+    </div>
+  </div>
 
 <script>
-let noTexts = [
-  "Think again 😏",
-  "Kriti please 🥺",
-  "That hurts 💔",
-  "I’m watching you 👀",
-  "You can’t escape 😈",
-  "Click YES already 😤"
-];
-
-let count = 0;
-
-function moveNo() {
-  const btn = document.getElementById("noBtn");
-  const yes = document.getElementById("yesBtn");
-
-  btn.innerText = noTexts[count % noTexts.length];
-  btn.style.position = "absolute";
-  btn.style.left = Math.random() * 70 + "%";
-  btn.style.top = Math.random() * 70 + "%";
-
-  yes.style.transform = `scale(${1 + count * 0.1})`;
-
-  count++;
-}
-
-function sayYes() {
-  document.body.innerHTML = `
-    <div style="
-      height:100vh;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      background:linear-gradient(135deg,#ff5fa2,#ff9ad5);
-      color:white;
-      text-align:center;
-      padding:20px;">
-      <h1>
-        I knew you will choose ❤️<br><br>
-        I love you vagutini 😭💖
-      </h1>
-    </div>
-  `;
-
-  for(let i=0;i<60;i++){
-    let conf = document.createElement("div");
-    conf.className="confetti";
-    conf.innerText="🎉";
-    conf.style.left=Math.random()*100+"vw";
-    document.body.appendChild(conf);
+  function yesClicked() {
+    document.querySelector(".card").innerHTML =
+      "<h1>I knew you will choose ❤️<br><br>I love you vagutini 😭💖</h1>";
   }
-}
 
-/* Background floating hearts */
-for(let i=0;i<25;i++){
-  let heart=document.createElement("div");
-  heart.className="bg-heart";
-  heart.innerText="💖";
-  heart.style.left=Math.random()*100+"vw";
-  heart.style.animationDuration=(4+Math.random()*4)+"s";
-  document.body.appendChild(heart);
-}
+  function moveNo() {
+    const btn = document.querySelector(".no");
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }, 400);
 </script>
 
 </body>
